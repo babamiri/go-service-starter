@@ -1,0 +1,23 @@
+# Go build/test outputs
+/bin/
+/pkg/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go workspace/cache
+/go.work
+/go.work.sum
+/go.sum
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
