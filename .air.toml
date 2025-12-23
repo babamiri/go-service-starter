@@ -1,0 +1,13 @@
+root = "/app"
+tmp_dir = "tmp"
+
+[build]
+  cmd = "sh -c 'cd /app && go build -a -o tmp/app .'"
+  bin = "/app/tmp/app"
+  include_ext = ["go"]
+  exclude_dir = ["tmp", "vendor"]
+  poll = true
+  poll_interval = 500
+
+[log]
+  time = true

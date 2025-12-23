@@ -1,9 +1,10 @@
 services:
   app:
-    build:
-      context: .
-      target: dev
-    volumes:
-      - .:/app
+    build: .
+    container_name: go-live-dev
     ports:
       - "8090:8090"
+    volumes:
+      - .:/app
+    environment:
+      - PORT=8090

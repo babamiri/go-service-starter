@@ -18,7 +18,7 @@ tmp/
 .vscode/
 .idea/
 *.swp
-
+*.log.*
 # OS
 .DS_Store
 Thumbs.db
