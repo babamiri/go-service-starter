@@ -1,6 +1,7 @@
 # Go build/test outputs
 /bin/
 /pkg/
+tmp/
 *.exe
 *.dll
 *.so
