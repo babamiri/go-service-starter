@@ -31,6 +31,12 @@ func (rr *responseRecorder) Write(p []byte) (int, error) {
 
 func WithAccessLog(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// Skip access logging for /metrics endpoint to avoid noise
+		if r.URL.Path == "/metrics" {
+			next.ServeHTTP(w, r)
+			return
+		}
+
 		start := time.Now()
 		rr := &responseRecorder{ResponseWriter: w}
 

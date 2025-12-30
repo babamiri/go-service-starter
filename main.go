@@ -8,6 +8,8 @@ import (
 	"backen_go/internal/httpserver/handlers"
 	"backen_go/internal/httpserver/middleware"
 	"backen_go/internal/observability"
+
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 func main() {
@@ -22,8 +24,9 @@ func main() {
 	mux.HandleFunc("/hello", handlers.Hello)
 	mux.HandleFunc("/healthz", handlers.Healthz)
 	mux.HandleFunc("/readyz", handlers.Readyz)
+	mux.Handle("/metrics", promhttp.Handler())
 
-	handler := middleware.WithRequestID(middleware.WithAccessLog(mux))
+	handler := middleware.WithRequestID(middleware.WithMetrics(middleware.WithAccessLog(mux)))
 
 	logger.Info("listening", slog.String("addr", ":"+port))
 	if err := http.ListenAndServe(":"+port, handler); err != nil {
