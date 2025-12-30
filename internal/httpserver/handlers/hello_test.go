@@ -1,4 +1,4 @@
-package main
+package handlers
 
 import (
 	"net/http"
@@ -29,7 +29,7 @@ func TestHelloHandler_StatusCodes(t *testing.T) {
 			req := httptest.NewRequest(tc.method, "/hello", nil)
 			rr := httptest.NewRecorder()
 
-			helloHandler(rr, req)
+			Hello(rr, req)
 
 			if rr.Code != tc.want {
 				t.Fatalf("status = %d, want %d", rr.Code, tc.want)
@@ -42,9 +42,9 @@ func TestHelloHandler_BodyAndContentType(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/hello", nil)
 	rr := httptest.NewRecorder()
 
-	helloHandler(rr, req)
+	Hello(rr, req)
 
-	expectedBody := "Hello LIVE s3p\u0646\u0646\n"
+	expectedBody := "Hello\n"
 	if rr.Body.String() != expectedBody {
 		t.Fatalf("body = %q, want %q", rr.Body.String(), expectedBody)
 	}
