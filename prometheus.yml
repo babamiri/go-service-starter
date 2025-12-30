@@ -1,10 +1,15 @@
 global:
-  scrape_interval: 15s
+  scrape_interval: 5s
   evaluation_interval: 15s
 
 scrape_configs:
-  - job_name: 'go-http-service'
+  - job_name: 'go-http-app'
     static_configs:
       - targets: ['host.docker.internal:8090']
     metrics_path: '/metrics'
+    # Linux alternative: If running on Linux, you can use one of these options:
+    # Option 1: Use host gateway (requires Docker 20.10+)
+    #   - targets: ['host.docker.internal:8090']  # Works on Docker Desktop for Linux
+    # Option 2: Run the Go app in the same Docker network (metrics-network)
+    #   - targets: ['app:8090']  # If app service is in same compose file/network
 

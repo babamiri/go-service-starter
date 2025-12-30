@@ -67,3 +67,62 @@ docker compose -f docker-compose.dev.yml down
 - اجرای توسعه فقط با `docker compose -f docker-compose.dev.yml up`
 - تغییرات `.go` فوری reload می‌شوند
 - جداسازی کامل dev از prod حفظ شده است
+
+## Lesson 7: Grafana Dashboard for Prometheus Metrics
+
+This lesson sets up Prometheus and Grafana for monitoring the Go HTTP service metrics.
+
+### Prerequisites
+- The Go app must be running separately (via `docker-compose.dev.yml`) on port 8090
+- Docker Desktop must be running
+
+### Running Prometheus and Grafana
+
+Start the monitoring stack:
+
+```bash
+docker compose -f docker-compose.metrics.yml up
+```
+
+### Access URLs
+
+- **Prometheus**: http://localhost:9090
+- **Grafana**: http://localhost:3000
+  - Username: `admin`
+  - Password: `admin`
+
+### Generating Traffic
+
+To see metrics in the dashboard, generate some traffic to your Go app:
+
+```bash
+# Simple loop to generate requests
+while true; do
+  curl http://localhost:8090/hello
+  sleep 0.5
+done
+```
+
+Or use a one-liner:
+
+```bash
+for i in {1..100}; do curl http://localhost:8090/hello; sleep 0.5; done
+```
+
+### Dashboard
+
+The Grafana dashboard "Go HTTP Service" is automatically provisioned and includes:
+- **RPS**: Requests per second
+- **Error Rate 5xx**: 5xx error rate per second
+- **Latency P95**: 95th percentile latency in seconds
+- **In-Flight Requests**: Current number of requests being processed
+
+### Troubleshooting
+
+**Linux users**: If `host.docker.internal` doesn't work on Linux, you have two options:
+
+1. Use Docker's host gateway (Docker 20.10+):
+   - Add `extra_hosts: ["host.docker.internal:host-gateway"]` to the prometheus service in `docker-compose.metrics.yml`
+
+2. Run the Go app in the same Docker network:
+   - Add the app service to `docker-compose.metrics.yml` and use `app:8090` as the target in `prometheus.yml`
